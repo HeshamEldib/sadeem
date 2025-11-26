@@ -528,295 +528,62 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
 export declare const internalGroqTypeReferenceTo: unique symbol
 // Source: ./sanity/lib/queries.ts
-// Variable: settingsQuery
-// Query: *[_type == "settings"][0]
-export type SettingsQueryResult = {
-  _id: string
-  _type: 'settings'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  description?: Array<{
-    children?: Array<{
-      marks?: Array<string>
-      text?: string
-      _type: 'span'
-      _key: string
-    }>
-    style?: 'normal'
-    listItem?: never
-    markDefs?: Array<{
-      linkType?: 'href' | 'page' | 'post'
-      href?: string
-      page?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'page'
-      }
-      post?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'post'
-      }
-      openInNewTab?: boolean
-      _type: 'link'
-      _key: string
-    }>
-    level?: number
-    _type: 'block'
-    _key: string
-  }>
-  ogImage?: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    metadataBase?: string
-    _type: 'image'
-  }
-} | null
-// Variable: getPageQuery
-// Query: *[_type == 'page' && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {          link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },      },      _type == "infoSection" => {        content[]{          ...,          markDefs[]{            ...,              _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },    },  }
-export type GetPageQueryResult = {
-  _id: string
-  _type: 'page'
-  name: string
-  slug: Slug
-  heading: string
-  subheading: string | null
-  pageBuilder: Array<
-    | {
-        _key: string
-        _type: 'callToAction'
-        heading: string
-        text?: string
-        buttonText?: string
-        link: {
-          _type: 'link'
-          linkType?: 'href' | 'page' | 'post'
-          href?: string
-          page: string | null
-          post: string | null
-          openInNewTab?: boolean
-        } | null
-      }
-    | {
-        _key: string
-        _type: 'infoSection'
-        heading?: string
-        subheading?: string
-        content: Array<{
-          children?: Array<{
-            marks?: Array<string>
-            text?: string
-            _type: 'span'
-            _key: string
-          }>
-          style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
-          listItem?: 'bullet' | 'number'
-          markDefs: Array<{
-            linkType?: 'href' | 'page' | 'post'
-            href?: string
-            page: string | null
-            post: string | null
-            openInNewTab?: boolean
-            _type: 'link'
-            _key: string
-          }> | null
-          level?: number
-          _type: 'block'
-          _key: string
-        }> | null
-      }
-  > | null
-} | null
-// Variable: sitemapData
-// Query: *[_type == "page" || _type == "post" && defined(slug.current)] | order(_type asc) {    "slug": slug.current,    _type,    _updatedAt,  }
-export type SitemapDataResult = Array<
-  | {
-      slug: string
-      _type: 'page'
-      _updatedAt: string
-    }
-  | {
-      slug: string
-      _type: 'post'
-      _updatedAt: string
-    }
->
-// Variable: allPostsQuery
-// Query: *[_type == "post" && defined(slug.current)] | order(date desc, _updatedAt desc) {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
-export type AllPostsQueryResult = Array<{
-  _id: string
-  status: 'draft' | 'published'
-  title: string
-  slug: string
-  excerpt: string | null
-  coverImage: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: 'image'
-  }
-  date: string
-  author: {
-    firstName: string
-    lastName: string
-    picture: {
-      asset?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-      }
-      media?: unknown
-      hotspot?: SanityImageHotspot
-      crop?: SanityImageCrop
-      alt?: string
-      _type: 'image'
-    }
-  } | null
-}>
-// Variable: morePostsQuery
-// Query: *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
-export type MorePostsQueryResult = Array<{
-  _id: string
-  status: 'draft' | 'published'
-  title: string
-  slug: string
-  excerpt: string | null
-  coverImage: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: 'image'
-  }
-  date: string
-  author: {
-    firstName: string
-    lastName: string
-    picture: {
-      asset?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-      }
-      media?: unknown
-      hotspot?: SanityImageHotspot
-      crop?: SanityImageCrop
-      alt?: string
-      _type: 'image'
-    }
-  } | null
-}>
-// Variable: postQuery
-// Query: *[_type == "post" && slug.current == $slug] [0] {    content[]{    ...,    markDefs[]{      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }    }  },      _id,  "status": select(_originalId in path("drafts.**") => "draft", "published"),  "title": coalesce(title, "Untitled"),  "slug": slug.current,  excerpt,  coverImage,  "date": coalesce(date, _updatedAt),  "author": author->{firstName, lastName, picture},  }
-export type PostQueryResult = {
-  content: Array<{
-    children?: Array<{
-      marks?: Array<string>
-      text?: string
-      _type: 'span'
-      _key: string
-    }>
-    style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
-    listItem?: 'bullet' | 'number'
-    markDefs: Array<{
-      linkType?: 'href' | 'page' | 'post'
-      href?: string
-      page: string | null
-      post: string | null
-      openInNewTab?: boolean
-      _type: 'link'
-      _key: string
-    }> | null
-    level?: number
-    _type: 'block'
-    _key: string
-  }> | null
-  _id: string
-  status: 'draft' | 'published'
-  title: string
-  slug: string
-  excerpt: string | null
-  coverImage: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: 'image'
-  }
-  date: string
-  author: {
-    firstName: string
-    lastName: string
-    picture: {
-      asset?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-      }
-      media?: unknown
-      hotspot?: SanityImageHotspot
-      crop?: SanityImageCrop
-      alt?: string
-      _type: 'image'
-    }
-  } | null
-} | null
-// Variable: postPagesSlugs
-// Query: *[_type == "post" && defined(slug.current)]  {"slug": slug.current}
-export type PostPagesSlugsResult = Array<{
-  slug: string
-}>
-// Variable: pagesSlugs
-// Query: *[_type == "page" && defined(slug.current)]  {"slug": slug.current}
-export type PagesSlugsResult = Array<{
-  slug: string
-}>
+// Variable: productsQuery
+// Query: *[_type == "product"]{    _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id]),  "sizes": sizes}
+export type ProductsQueryResult = Array<never>
+// Variable: searchProductsQuery
+// Query: *[_type == "product" && name match $keyword + "*"] {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type SearchProductsQueryResult = Array<never>
+// Variable: newArrivalsQuery
+// Query: *[_type == "product"] | order(_createdAt desc) [0...9] {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type NewArrivalsQueryResult = Array<never>
+// Variable: bestSellersQuery
+// Query: *[_type == "product"] | order(price desc) [0...9] {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type BestSellersQueryResult = Array<never>
+// Variable: allProductsPageQuery
+// Query: *[_type == "product"] | order(_createdAt desc) {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type AllProductsPageQueryResult = Array<never>
+// Variable: productsSortedNewestQuery
+// Query: *[_type == "product"   && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(_createdAt desc) {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type ProductsSortedNewestQueryResult = Array<never>
+// Variable: productsSortedPriceAscQuery
+// Query: *[_type == "product"   && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(price asc) {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type ProductsSortedPriceAscQueryResult = Array<never>
+// Variable: productsSortedPriceDescQuery
+// Query: *[_type == "product"   && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(price desc) {      _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])  }
+export type ProductsSortedPriceDescQueryResult = Array<never>
+// Variable: searchSortedNewestQuery
+// Query: *[_type == "product"   && (name_ar match $keyword + "*" || name_en match $keyword + "*")  && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(_createdAt desc) {   _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id]) }
+export type SearchSortedNewestQueryResult = Array<never>
+// Variable: searchSortedPriceAscQuery
+// Query: *[_type == "product"   && (name_ar match $keyword + "*" || name_en match $keyword + "*")  && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(price asc) {   _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id]) }
+export type SearchSortedPriceAscQueryResult = Array<never>
+// Variable: searchSortedPriceDescQuery
+// Query: *[_type == "product"   && (name_ar match $keyword + "*" || name_en match $keyword + "*")  && ($minPrice == null || price >= $minPrice)   && ($maxPrice == null || price <= $maxPrice)] | order(price desc) {   _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id]) }
+export type SearchSortedPriceDescQueryResult = Array<never>
+// Variable: productQuery
+// Query: *[_type == "product" && slug.current == $slug][0] {    _id,    name_ar, name_en,    price,    "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),    sizes,    colors,    description_ar, description_en,    "images": images[].asset->url,    "imageUrl": image.asset->url,    "hoverImageUrl": hoverImage.asset->url,    material_ar, material_en,    fit_ar, fit_en,    care_ar, care_en,    "reviewsCount": count(*[_type == "review" && product._ref == ^._id]),        // 2. منتجات مشابهة (نستثني المنتج الحالي)    "related": *[_type == "product" && slug.current != $slug][0...8] {        _id,  name_ar,  name_en,  slug,  price,  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),  "imageUrl": image.asset->url,  "hoverImageUrl": hoverImage.asset->url,  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])    },    // 3. المراجعات الخاصة بهذا المنتج    "reviews": *[_type == "review" && product._ref == ^._id] | order(createdAt desc) {      _id,      name,      email,      rating,      comment,      createdAt    }  }
+export type ProductQueryResult = null
+// Variable: legalPageQuery
+// Query: *[_type == "legalPage" && slug.current == $slug][0] {    title_ar, title_en,    content_ar, content_en,    lastUpdated  }
+export type LegalPageQueryResult = null
 
 // Query TypeMap
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
-    '*[_type == "settings"][0]': SettingsQueryResult
-    '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n      },\n      _type == "infoSection" => {\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n          }\n        }\n      },\n    },\n  }\n': GetPageQueryResult
-    '\n  *[_type == "page" || _type == "post" && defined(slug.current)] | order(_type asc) {\n    "slug": slug.current,\n    _type,\n    _updatedAt,\n  }\n': SitemapDataResult
-    '\n  *[_type == "post" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{firstName, lastName, picture},\n\n  }\n': AllPostsQueryResult
-    '\n  *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{firstName, lastName, picture},\n\n  }\n': MorePostsQueryResult
-    '\n  *[_type == "post" && slug.current == $slug] [0] {\n    content[]{\n    ...,\n    markDefs[]{\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n    }\n  },\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{firstName, lastName, picture},\n\n  }\n': PostQueryResult
-    '\n  *[_type == "post" && defined(slug.current)]\n  {"slug": slug.current}\n': PostPagesSlugsResult
-    '\n  *[_type == "page" && defined(slug.current)]\n  {"slug": slug.current}\n': PagesSlugsResult
+    '*[_type == "product"]{\n  \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n,\n  "sizes": sizes\n}': ProductsQueryResult
+    '\n  *[_type == "product" && name match $keyword + "*"] {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': SearchProductsQueryResult
+    '\n  *[_type == "product"] | order(_createdAt desc) [0...9] {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': NewArrivalsQueryResult
+    '\n  *[_type == "product"] | order(price desc) [0...9] {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': BestSellersQueryResult
+    '\n  *[_type == "product"] | order(_createdAt desc) {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': AllProductsPageQueryResult
+    '\n  *[_type == "product" \n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(_createdAt desc) {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': ProductsSortedNewestQueryResult
+    '\n  *[_type == "product" \n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(price asc) {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': ProductsSortedPriceAscQueryResult
+    '\n  *[_type == "product" \n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(price desc) {\n    \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n  }\n': ProductsSortedPriceDescQueryResult
+    '\n  *[_type == "product" \n  && (name_ar match $keyword + "*" || name_en match $keyword + "*")\n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(_createdAt desc) { \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n }\n': SearchSortedNewestQueryResult
+    '\n  *[_type == "product" \n  && (name_ar match $keyword + "*" || name_en match $keyword + "*")\n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(price asc) { \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n }\n': SearchSortedPriceAscQueryResult
+    '\n  *[_type == "product" \n  && (name_ar match $keyword + "*" || name_en match $keyword + "*")\n  && ($minPrice == null || price >= $minPrice) \n  && ($maxPrice == null || price <= $maxPrice)\n] | order(price desc) { \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n }\n': SearchSortedPriceDescQueryResult
+    '\n  *[_type == "product" && slug.current == $slug][0] {\n    _id,\n    name_ar, name_en,\n    price,\n    "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n    sizes,\n    colors,\n    description_ar, description_en,\n    "images": images[].asset->url,\n    "imageUrl": image.asset->url,\n    "hoverImageUrl": hoverImage.asset->url,\n    material_ar, material_en,\n    fit_ar, fit_en,\n    care_ar, care_en,\n    "reviewsCount": count(*[_type == "review" && product._ref == ^._id]),\n    \n    // 2. \u0645\u0646\u062A\u062C\u0627\u062A \u0645\u0634\u0627\u0628\u0647\u0629 (\u0646\u0633\u062A\u062B\u0646\u064A \u0627\u0644\u0645\u0646\u062A\u062C \u0627\u0644\u062D\u0627\u0644\u064A)\n    "related": *[_type == "product" && slug.current != $slug][0...8] {\n      \n  _id,\n  name_ar,\n  name_en,\n  slug,\n  price,\n  "rating": math::avg(*[_type == "review" && product._ref == ^._id].rating),\n  "imageUrl": image.asset->url,\n  "hoverImageUrl": hoverImage.asset->url,\n  "reviewsCount": count(*[_type == "review" && product._ref == ^._id])\n\n    },\n\n    // 3. \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0627\u062A \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0647\u0630\u0627 \u0627\u0644\u0645\u0646\u062A\u062C\n    "reviews": *[_type == "review" && product._ref == ^._id] | order(createdAt desc) {\n      _id,\n      name,\n      email,\n      rating,\n      comment,\n      createdAt\n    }\n  }\n': ProductQueryResult
+    '\n  *[_type == "legalPage" && slug.current == $slug][0] {\n    title_ar, title_en,\n    content_ar, content_en,\n    lastUpdated\n  }\n': LegalPageQueryResult
   }
 }

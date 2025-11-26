@@ -1,35 +1,165 @@
 @import 'tailwindcss';
 
+@plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
 
-@utility container {
-  margin: 0 auto;
-  padding: 0 2rem;
+@theme {
+  /* 1. تعريف ألوان سديم الخاصة (ليتعرف عليها Tailwind) */
+  --color-sadeem-dark: #0b1019;
+  --color-sadeem-darker: #05080d;
+  --color-sadeem-card: #151b26;
+  --color-sadeem-light: #e2e2e2;
+  --color-sadeem-gray: #94a3b8;
+  --color-sadeem-accent: #ffffff;
+
+  /* 2. ربط متغيرات Shadcn (للمكونات الجاهزة) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tow: var(--tow);
+
+  --radius: 0.5rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
 }
 
-@theme {
-  --shadow-layer: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+/* 3. قيم الألوان الفعلية (CSS Variables) */
+:root {
+  /* الخلفية الرئيسية: كحلي ليلي عميق */
+  --background: #0b1019;
+  /* النص الأساسي: فضي فاتح */
+  --foreground: #e2e2e2;
 
-  --color-framework: #000;
-  --color-black: #0b0b0b;
-  --color-white: #fff;
-  --color-brand: #f50;
-  --color-blue: #0052ff;
-  --color-yellow: #cdea19;
-  --color-gray-50: #f6f6f8;
-  --color-gray-100: #eeeef1;
-  --color-gray-200: #e3e4e8;
-  --color-gray-300: #bbbdc9;
-  --color-gray-400: #9499ad;
-  --color-gray-500: #727892;
-  --color-gray-600: #515870;
-  --color-gray-700: #383d51;
-  --color-gray-800: #252837;
-  --color-gray-900: #1b1d27;
-  --color-gray-950: #13141b;
+  /* الكروت والقوائم: درجة أفتح قليلاً من الخلفية */
+  --card: #151b26;
+  --card-foreground: #e2e2e2;
 
-  --font-display: 'Inter', 'sans-serif';
-  --font-sans: 'Inter', 'sans-serif';
+  --popover: #0b1019;
+  --popover-foreground: #e2e2e2;
 
-  --default-transition-duration: 250ms;
+  /* اللون الأساسي (للأزرار): أبيض ناصع */
+  --primary: #ffffff;
+  --primary-foreground: #0b1019;
+
+  /* الثانوي */
+  --secondary: #1a202c;
+  --secondary-foreground: #e2e2e2;
+
+  /* العناصر الهادئة */
+  --muted: #1a202c;
+  --muted-foreground: #94a3b8;
+
+  /* التفاعل (Hover) */
+  --accent: #1e293b;
+  --accent-foreground: #ffffff;
+
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ffffff;
+
+  /* الحدود */
+  --border: #ffffff1a;
+  --input: #ffffff1a;
+  --ring: #e2e2e2;
+
+  --tow: #8a95a5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::-webkit-scrollbar {
+  width: 10px; /* عرض الشريط العمودي */
+  height: 10px; /* ارتفاع الشريط الأفقي */
+}
+
+/* المسار (الخلفية) */
+::-webkit-scrollbar-track {
+  background: #0b1019; /* نفس لون خلفية الموقع */
+}
+
+/* المقبض (الجزء المتحرك) */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1); /* لون أبيض شفاف هادئ جداً */
+  border-radius: 9999px; /* حواف دائرية */
+  border: 2px solid #0b1019; /* حدود بنفس لون الخلفية ليعطي إيحاء أنه "عائم" */
+}
+
+/* المقبض عند التحويم */
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* يصبح أفتح قليلاً عند الاستخدام */
+}
+
+/* لمتصفح Firefox */
+* {
+  scrollbar-width: thin; /* شريط رفيع */
+  scrollbar-color: rgba(255, 255, 255, 0.1) #0b1019; /* لون المقبض ثم الخلفية */
+}
+
+/* تنسيق خاص للعناوين في وضع سديم */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #ffffff; /* العناوين دائماً بيضاء ناصعة */
+  letter-spacing: -0.02em;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @media (width >= 300px) {
+    padding: 0 1.5rem;
+  }
+  @media (width >= 40rem /* 640px */) {
+    padding: 0 2rem;
+  }
 }

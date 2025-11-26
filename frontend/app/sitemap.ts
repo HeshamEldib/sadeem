@@ -1,60 +1,44 @@
 import {MetadataRoute} from 'next'
 import {sanityFetch} from '@/sanity/lib/live'
-import {sitemapData} from '@/sanity/lib/queries'
+import {defineQuery} from 'next-sanity'
 import {headers} from 'next/headers'
 
-/**
- * This file creates a sitemap (sitemap.xml) for the application. Learn more about sitemaps in Next.js here: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
- * Be sure to update the `changeFrequency` and `priority` values to match your application's content.
- */
+// استعلام لجلب كل المنتجات الموجودة
+const productsSitemapQuery = defineQuery(`
+  *[_type == "product" && defined(slug.current)] {
+    "slug": slug.current,
+    _updatedAt
+  }
+`)
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const allPostsAndPages = await sanityFetch({
-    query: sitemapData,
+  const {data: products} = await sanityFetch({
+    query: productsSitemapQuery,
   })
+
   const headersList = await headers()
-  const sitemap: MetadataRoute.Sitemap = []
-  const domain: String = headersList.get('host') as string
-  sitemap.push({
-    url: domain as string,
-    lastModified: new Date(),
-    priority: 1,
-    changeFrequency: 'monthly',
-  })
+  const domain = headersList.get('host') as string
+  const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https'
+  const baseUrl = `${protocol}://${domain}`
 
-  if (allPostsAndPages != null && allPostsAndPages.data.length != 0) {
-    let priority: number
-    let changeFrequency:
-      | 'monthly'
-      | 'always'
-      | 'hourly'
-      | 'daily'
-      | 'weekly'
-      | 'yearly'
-      | 'never'
-      | undefined
-    let url: string
+  const sitemap: MetadataRoute.Sitemap = [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1,
+    },
+  ]
 
-    for (const p of allPostsAndPages.data) {
-      switch (p._type) {
-        case 'page':
-          priority = 0.8
-          changeFrequency = 'monthly'
-          url = `${domain}/${p.slug}`
-          break
-        case 'post':
-          priority = 0.5
-          changeFrequency = 'never'
-          url = `${domain}/posts/${p.slug}`
-          break
-      }
+  if (products && products.length > 0) {
+    products.forEach((product: any) => {
       sitemap.push({
-        lastModified: p._updatedAt || new Date(),
-        priority,
-        changeFrequency,
-        url,
+        url: `${baseUrl}/product/${product.slug}`, // لاحظ أننا سنستخدم product/ في الرابط
+        lastModified: new Date(product._updatedAt),
+        changeFrequency: 'weekly',
+        priority: 0.8,
       })
-    }
+    })
   }
 
   return sitemap
