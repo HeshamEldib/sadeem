@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {sanityFetch} from '@/sanity/lib/live'
@@ -15,9 +16,12 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import ProductFeatures from '@/app/components/product/ProductFeatures'
-import ProductCategories from '@/app/components/product/ProductCategories'
-import ProductReviews from '@/app/components/product/ProductReviews'
 import {defineQuery, PortableTextBlock, toPlainText} from 'next-sanity'
+const ProductReviews = dynamic(() => import('@/app/components/product/ProductReviews'), {
+  loading: () => <p className="text-center py-10">جاري تحميل المراجعات...</p>,
+  ssr: true // نتركه true لأرشفة جوجل، لكن الكود الجافاسكريبت سيتأخر قليلاً
+})
+const ProductCategories = dynamic(() => import('@/app/components/product/ProductCategories'))
 
 export interface Product {
   _id: string

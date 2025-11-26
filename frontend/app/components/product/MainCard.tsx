@@ -22,6 +22,7 @@ export default function MainCard({product, currency, lang}: MainCardProps) {
               alt={name}
               fill
               className="object-cover transition-opacity duration-500 ease-in-out opacity-100 group-hover:opacity-0"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           ) : null}
 

@@ -16,7 +16,7 @@ export default function Loading() {
         </div>
       </div>
       {/* 2. Product Grid Skeleton (شبكة المنتجات) */}
-      <div className="container mx-auto px-6 pb-20">
+      <div className="container pb-20">
         {/* عنوان القسم */}
         <div className="flex items-center justify-between mb-10">
           <Skeleton className="h-8 w-48 bg-white/10" />

@@ -21,7 +21,7 @@ export default async function LegalLayout({children}: {children: React.ReactNode
 
   return (
     <div className="min-h-screen bg-sadeem-dark text-sadeem-light pt-32 pb-20">
-      <div className="container mx-auto px-6">
+      <div className="container">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-20">
           {/* 1. القائمة الجانبية */}
           <aside className="md:col-span-3 lg:col-span-3">

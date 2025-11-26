@@ -27,6 +27,7 @@ export default function ProductGallery({images, lang}: {images: string[]; lang?:
               fill
               className="object-cover"
               priority={index < 2}
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         ))}

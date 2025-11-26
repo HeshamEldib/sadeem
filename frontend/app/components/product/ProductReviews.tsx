@@ -30,10 +30,10 @@ export default function ProductReviews({
 
   return (
     <section id="reviews" className="py-16 border-t border-white/5 scroll-mt-24">
-      <div className="container mx-auto px-6 max-w-5xl">
+      <div className="container max-w-5xl">
         {/* الهيدر: العنوان + زر الإضافة */}
         <div className="flex items-center justify-between mb-10">
-          <h2 className="text-2xl font-bold text-white font-sans tracking-wide">
+          <h2 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-wide">
             {dict.title}{' '}
             <span className="text-sadeem-gray text-lg font-normal">({reviews.length})</span>
           </h2>

@@ -17,7 +17,7 @@ export default function AboutSection({dict, lang}: AboutSectionProps) {
 
   return (
     <section className="py-24 bg-sadeem-dark border-t border-white/8 relative overflow-hidden">
-      <div className="container mx-auto px-6">
+      <div className="container">
         <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
           <div className="w-full md:w-1/2 relative aspect-[4/5] group">
             <div className="absolute inset-0 bg-white/5 transform translate-x-4 translate-y-4 rounded-sm transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2" />

@@ -33,7 +33,7 @@ export default function ProductCategories({
   const direction = lang === 'ar' ? 'rtl' : 'ltr'
 
   return (
-    <section className="mb-25 px-4">
+    <section className="mb-25">
       <div className="container relative">
         <h2
           className={cn(
