@@ -20,6 +20,7 @@ export default function ProductFilters({
 
   const router = useRouter()
   const searchParams = useSearchParams()
+  const pathname = usePathname()
 
   // قراءة القيم الحالية من الرابط
   const [minPrice, setMinPrice] = useState(searchParams.get('min') || '')
@@ -28,7 +29,6 @@ export default function ProductFilters({
 
   const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString())
-    const pathname = usePathname()
 
     // تحديث السعر
     if (minPrice) params.set('min', minPrice)

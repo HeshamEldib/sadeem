@@ -54,7 +54,7 @@ export default async function SearchPage({
             <div className="text-center mb-8">
               <p className="text-sadeem-gray">
                 {dict.search.resultsFor}{' '}
-                <span className="text-white font-bold text-xl">"{queryText}"</span>
+                <span className="text-white font-bold text-xl">&quot;{queryText}&quot;</span>
               </p>
             </div>
 
