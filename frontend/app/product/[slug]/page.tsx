@@ -157,8 +157,8 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
         type="application/ld+json"
         dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
       />
-      <div className="container">
-        <div className="mx-auto grid grid-cols-1 gap-y-5 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-y-4 xl:grid-cols-[1.2fr_1fr] 2xl:grid-cols-[auto_540px]">
+      <div className="">
+        <div className="container grid grid-cols-1 gap-y-5 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-y-4 xl:grid-cols-[1.2fr_1fr] 2xl:grid-cols-[auto_540px]">
           <div className="md:hidden">
             <Title product={product} name={name} dict={dict} />
           </div>
