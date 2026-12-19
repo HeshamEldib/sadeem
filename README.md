@@ -1,33 +1,33 @@
-# Clean Next.js + Sanity app
+# Sadeem
 
-This template includes a [Next.js](https://nextjs.org/) app with a [Sanity Studio](https://www.sanity.io/) – an open-source React application that connects to your Sanity project’s hosted dataset. The Studio is configured locally and can then be deployed for content collaboration.
+A bilingual Arabic/English e-commerce experience for a luxury fashion concept, built as a personal project with Next.js 15 and Sanity CMS.
 
-![Screenshot of Sanity Studio using Presentation Tool to do Visual Editing](/sanity-next-preview.png)
+## Live demo
+
+https://sadeem-store.vercel.app/
 
 ## Features
 
-- **Next.js 15 for Performance:** Leverage the power of Next.js 15 App Router for blazing-fast performance and SEO-friendly static sites.
-- **Real-time Visual Editing:** Edit content live with Sanity's [Presentation Tool](https://www.sanity.io/docs/presentation) and see updates in real time.
-- **Live Content:** The [Live Content API](https://www.sanity.io/live) allows you to deliver live, dynamic experiences to your users without the complexity and scalability challenges that typically come with building real-time functionality.
-- **Customizable Pages with Drag-and-Drop:** Create and manage pages using a page builder with dynamic components and [Drag-and-Drop Visual Editing](https://www.sanity.io/visual-editing-for-structured-content).
-- **Powerful Content Management:** Collaborate with team members in real-time, with fine-grained revision history.
-- **AI-powered Media Support:** Auto-generate alt text with [Sanity AI Assist](https://www.sanity.io/ai-assist).
-- **On-demand Publishing:** No waiting for rebuilds—new content is live instantly with Incremental Static Revalidation.
-- **Easy Media Management:** [Integrated Unsplash support](https://www.sanity.io/plugins/sanity-plugin-asset-source-unsplash) for seamless media handling.
+- Arabic/English language switching with full RTL/LTR direction support
+- Product, category, review, and page management through Sanity Studio
+- Slide-over cart with real-time quantity and price updates
+- Search, sorting, and price filtering reflected in the URL
+- Responsive interface built with Tailwind CSS v4 and shadcn/ui
+- Dynamic metadata, JSON-LD, and optimized images with Next/Image
 
-## Demo
+## Tech stack
 
-https://template-nextjs-clean.sanity.dev
+- Next.js 15 (App Router and Server Components)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- Zustand
+- Sanity CMS
 
-## Getting Started
+## What I built
 
-### Installing the template
+I designed and developed the storefront, bilingual direction system, cart state, filtering experience, and Sanity content models as a personal project.
 
-#### 1. Initialize template with Sanity CLI
+## Running locally
 
-Run the command in your Terminal to initialize this template on your local computer.
-
-See the documentation if you are [having issues with the CLI](https://www.sanity.io/help/cli-errors).
-
-```shell
-npm create sanity@latest -- --template sanity-io/sanity-template-nextjs-clean
+Add the real install and development commands for the `frontend` and `studio` folders here, plus the required environment variable names without their values.
